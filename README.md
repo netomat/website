@@ -20,11 +20,18 @@ git add themes/netomat && git commit -m "Bump netomat theme"
 
 Never override layouts locally — visual changes belong in the netomat-theme repo.
 
-## Cloudflare Pages settings
+## Deployment (Cloudflare Workers Builds)
 
-- Build command: `hugo --gc --minify`
-- Build output directory: `public`
-- Environment variable: `HUGO_VERSION = 0.165.0`
+Every push to `main` builds and deploys the site:
+
+- Build command: `hugo --gc --minify`, output directory `public/`
+- `wrangler.jsonc` serves `public/` as Workers static assets; its `name` must match
+  the Worker name in Cloudflare.
+- Pin the Hugo version with the build variable `HUGO_VERSION`.
 
 Submodules are cloned automatically (netomat-theme resolves relative to this repo's
 GitHub owner, so it must exist at `github.com/netomat/netomat-theme`).
+
+This repo is maintained from the steward project `website-all`: how the sites run on
+that installation (domains, versions) is in its `docs/operations.md`, open items in
+its `TODO.md`.
